@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Shop makeup products from The BirthOfBeauty with nationwide delivery and WhatsApp checkout."
+    />
+    <meta name="theme-color" content="#050505" />
+    <title>Products | The BirthOfBeauty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20260713-2" />
+  </head>
+  <body class="catalog-page">
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header" data-glass>
+      <a class="brand" href="index.html" aria-label="The BirthOfBeauty home">
+        <img src="assets/birthofbeauty-logo.png" alt="The BirthOfBeauty redesigned logo" />
+        <span>The BirthOfBeauty</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#services">Services</a>
+        <a href="products.html">Products</a>
+        <button class="cart-button" id="productCartButton" type="button" aria-label="Open product cart" aria-expanded="false">
+          <span class="cart-label">Cart</span>
+          <span class="cart-count" id="productCartCount">0</span>
+        </button>
+        <a href="#checkout">Checkout</a>
+        <a class="nav-cta" href="index.html#checkout">Book</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="catalog-hero section">
+        <div class="catalog-copy reveal">
+          <p class="eyebrow">Beauty essentials</p>
+          <h1>Shop The BirthOfBeauty products</h1>
+          <p>
+            Discover makeup essentials, beauty tools, and finishing touches with delivery available nationwide.
+          </p>
+        </div>
+        <div class="catalog-logo reveal">
+          <img src="assets/birthofbeauty-logo.png" alt="The BirthOfBeauty logo" />
+        </div>
+      </section>
+
+      <section class="section catalog-layout">
+        <aside class="catalog-sidebar reveal">
+          <p class="eyebrow">Catalogue</p>
+          <h2>Makeup essentials</h2>
+          <p>Choose your favourites and confirm shades, availability, and delivery details with The BirthOfBeauty.</p>
+          <a class="ghost-button magnetic" href="index.html">Back to home</a>
+        </aside>
+        <div class="store-grid reveal full-store-grid" id="storeGrid" aria-label="All makeup products"></div>
+        <div class="product-panel custom-order reveal">
+          <label for="productRequest">Need something else?</label>
+          <textarea id="productRequest" rows="4" placeholder="Tell us the product, shade, or brand you want sourced..."></textarea>
+          <button class="primary-button magnetic" id="addProduct" type="button">Add custom product request</button>
+        </div>
+      </section>
+
+      <section class="section checkout catalog-checkout" id="checkout">
+        <div class="checkout-copy reveal">
+          <p class="eyebrow">Nationwide delivery</p>
+          <h2>Place your beauty order</h2>
+          <p>Tell us what you would like, where you are based, and any shade or product details we should know.</p>
+        </div>
+        <form class="checkout-panel reveal" id="checkoutForm">
+          <div class="cart-list" id="cartList" aria-live="polite"></div>
+          <div class="field-grid">
+            <label>
+              Name
+              <input id="clientName" name="clientName" autocomplete="name" placeholder="Your name" />
+            </label>
+            <label>
+              Delivery location
+              <input id="clientLocation" name="clientLocation" autocomplete="address-level2" placeholder="Town / city" />
+            </label>
+          </div>
+          <label>
+            Notes
+            <textarea id="clientNotes" rows="4" placeholder="Delivery address, shade, product preferences..."></textarea>
+          </label>
+          <input id="clientDate" type="hidden" />
+          <input id="clientTime" type="hidden" />
+          <div class="checkout-total">
+            <span>Estimated total</span>
+            <strong id="totalAmount">R0</strong>
+          </div>
+          <button class="whatsapp-button magnetic" type="submit">
+            <span aria-hidden="true"></span>
+            Send on WhatsApp
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>The BirthOfBeauty</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <div class="modal-backdrop" id="productModal" aria-hidden="true">
+      <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" aria-label="Close product view">x</button>
+        <div class="modal-visual" id="modalVisual"></div>
+        <div class="modal-copy">
+          <p class="eyebrow" id="modalCategory">Product</p>
+          <h2 id="modalTitle">Product name</h2>
+          <p id="modalDescription"></p>
+          <div class="modal-price" id="modalPrice">Quote</div>
+          <div class="quantity-stepper" aria-label="Quantity">
+            <button type="button" data-qty="down">-</button>
+            <strong id="modalQty">1</strong>
+            <button type="button" data-qty="up">+</button>
+          </div>
+          <div class="modal-actions">
+            <button class="ghost-button" id="modalAdd" type="button">Add to cart</button>
+            <button class="whatsapp-button" id="modalBuy" type="button"><span aria-hidden="true"></span>Buy on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="cartTitle">
+      <div class="cart-drawer-head">
+        <div>
+          <p class="eyebrow">Your selection</p>
+          <h2 id="cartTitle">Product cart</h2>
+        </div>
+        <button class="modal-close" id="cartClose" type="button" aria-label="Close product cart">x</button>
+      </div>
+      <div class="drawer-cart-list" id="drawerCartList" aria-live="polite"></div>
+      <div class="drawer-total">
+        <span>Subtotal</span>
+        <strong id="drawerCartTotal">R0</strong>
+      </div>
+      <a class="primary-button drawer-checkout" id="drawerCheckout" href="#checkout">Continue to checkout</a>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
